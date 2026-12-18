@@ -1,0 +1,45 @@
+(* top *) module comparator_4bit(
+
+    (* iopad_external_pin *) input wire sw0,
+    (* iopad_external_pin *) input wire sw1,
+    (* iopad_external_pin *) input wire sw2,
+    (* iopad_external_pin *) input wire sw3,
+
+    (* iopad_external_pin *) input wire sw4,
+    (* iopad_external_pin *) input wire sw5,
+    (* iopad_external_pin *) input wire sw6,
+    (* iopad_external_pin *) input wire sw7,
+
+    (* iopad_external_pin *) output wire green,
+    (* iopad_external_pin *) output wire green_en,
+    (* iopad_external_pin *) output wire blue,
+    (* iopad_external_pin *) output wire blue_en,
+    (* iopad_external_pin *) output wire red,
+    (* iopad_external_pin *) output wire red_en,
+
+    (* iopad_external_pin *) output wire onboard_led,
+    (* iopad_external_pin *) output wire onboard_led_en
+);
+
+    wire [3:0] A;
+    wire [3:0] B;
+
+    // Enable signals
+    assign green_en = 1'b1;
+    assign blue_en = 1'b1;
+    assign red_en = 1'b1;
+    assign onboard_led_en = 1'b1;
+
+    // 4-bit inputs
+    assign A = {sw3, sw2, sw1, sw0};
+    assign B = {sw7, sw6, sw5, sw4};
+
+    // Comparator logic
+    assign green = ((~A)  > (~B));
+    assign blue  = ((~A) == (~B));
+    assign red   = ((~A)  < (~B));
+
+    // Onboard LED always ON
+    assign onboard_led = 1'b1;
+
+endmodule
